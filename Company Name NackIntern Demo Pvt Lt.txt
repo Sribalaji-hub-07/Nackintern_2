@@ -1,0 +1,13 @@
+Company Name: NackIntern Demo Pvt Ltd
+
+Industry: Technology
+
+Official Email: provider@nackintern.demo
+
+Phone Number: 9876543210
+
+Company Address: Chennai, Tamil Nadu
+
+Password: Demo@123
+
+Confirm Password: Demo@123

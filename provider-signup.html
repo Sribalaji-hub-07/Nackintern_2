@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NackIntern | Provider Signup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --text:#fff; --muted:#b8b8b8; --orange:#ff6a00; --line:rgba(255,255,255,0.12); --danger:#ff6b6b; }
+    body {
+      font-family:'Inter',sans-serif;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255,106,0,0.20), transparent 26%),
+        radial-gradient(circle at 82% 12%, rgba(255,255,255,0.08), transparent 18%),
+        radial-gradient(circle at 70% 82%, rgba(255,106,0,0.16), transparent 24%),
+        linear-gradient(135deg, #020202 0%, #111111 40%, #050505 100%);
+      color:var(--text); min-height:100vh; overflow-x:hidden; position:relative;
+    }
+    .wrap{ position:relative; z-index:1; width:min(1200px, calc(100% - 32px)); margin:0 auto; }
+    nav{ display:flex; justify-content:space-between; align-items:center; padding:22px 0; }
+    .brand{ display:flex; align-items:center; gap:16px; }
+    .brand-badge{ width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.28);overflow:hidden;flex-shrink:0;}
+    .brand-logo{width:100%;height:100%;object-fit:cover;display:block}
+    .brand h1{font-size:1.15rem;letter-spacing:.4px}
+    .brand p{color:var(--muted);font-size:.82rem;margin-top:2px}
+    .back-link{color:var(--text);text-decoration:none;font-size:.95rem;padding:10px 16px;border-radius:999px;border:1px solid transparent;transition:.25s ease}
+    .back-link:hover{background:rgba(255,255,255,.06);border-color:var(--line)}
+    .hero{min-height:calc(100vh - 100px);display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;padding:18px 0 44px}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(255,255,255,.05);color:#eaeaea;font-size:.9rem;backdrop-filter:blur(8px);margin-bottom:20px}
+    .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,#fff,var(--orange));box-shadow:0 0 14px rgba(255,255,255,.8)}
+    .left h2{font-size:clamp(2.6rem,5.8vw,5rem);line-height:.96;font-weight:900;letter-spacing:-2px;max-width:620px}
+    .left h2 .accent{background:linear-gradient(135deg,#fff 18%,var(--orange) 90%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .left p.desc{margin-top:18px;color:var(--muted);font-size:1.02rem;line-height:1.8;max-width:560px}
+    .feature-list{margin-top:26px;display:grid;gap:14px;max-width:520px}
+    .feature{padding:16px 18px;border-radius:20px;background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.1);box-shadow:0 10px 24px rgba(0,0,0,.20)}
+    .feature strong{display:block;margin-bottom:6px;font-size:1rem}
+    .feature span{color:var(--muted);font-size:.92rem;line-height:1.6}
+    .right{position:relative}
+    .signup-card{border-radius:34px;background:linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.03)),radial-gradient(circle at top right, rgba(255,106,0,.28), transparent 35%),#0b0b0b;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden;backdrop-filter:blur(12px);padding:30px;position:relative}
+    .panel-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:22px}
+    .pill{padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.12);font-size:.85rem}
+    .signup-card h3{font-size:2rem;margin-bottom:10px}
+    .signup-card p.sub{color:var(--muted);line-height:1.7;margin-bottom:22px;font-size:.97rem}
+    .form-grid{display:grid;gap:16px}
+    .field label{display:block;font-size:.92rem;margin-bottom:9px;color:#ededed;font-weight:600}
+    .field input,.field select,.field textarea{width:100%;padding:15px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:white;outline:none;font-size:.96rem}
+    .field textarea{min-height:100px;resize:vertical}
+    .row-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .agree{display:flex;align-items:flex-start;gap:10px;color:var(--muted);font-size:.92rem;line-height:1.5}
+    .agree input{margin-top:4px;accent-color:var(--orange)}
+    .btn-main{display:inline-block;width:100%;text-align:center;text-decoration:none;color:white;padding:16px 24px;border-radius:18px;font-weight:800;letter-spacing:.2px;transition:.25s ease;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--orange),#ff3000);box-shadow:0 16px 40px rgba(255,106,0,.35);margin-top:8px;border:none;cursor:pointer}
+    .btn-main:hover{transform:translateY(-3px)}
+    .login-link{margin-top:18px;text-align:center;color:var(--muted);font-size:.94rem}
+    .login-link a{color:white;text-decoration:none;font-weight:700}
+    .msg{display:none;padding:12px 14px;border-radius:14px;font-size:.92rem;margin-bottom:8px;background:rgba(255,107,107,.12);border:1px solid rgba(255,107,107,.35);color:#ffd2d2}
+    @media (max-width:980px){.hero{grid-template-columns:1fr;gap:30px}}
+    @media (max-width:640px){nav{flex-direction:column;align-items:flex-start;gap:14px}.left h2{font-size:2.3rem;letter-spacing:-1px}.row-2{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <div class="brand">
+        <div class="brand-badge"><img src="logo.png" alt="NackIntern Logo" class="brand-logo"></div>
+        <div><h1>NackIntern</h1><p>Regional Internship Match Platform</p></div>
+      </div>
+      <a href="provider.html" class="back-link">← Back to Provider Login</a>
+    </nav>
+
+    <section class="hero">
+      <div class="left">
+        <div class="eyebrow"><span class="dot"></span>Provider Registration</div>
+        <h2>Create Your <span class="accent">Provider Account</span></h2>
+        <p class="desc">Register your company, publish internship opportunities, and start connecting with student talent through NackIntern.</p>
+
+        <div class="feature-list">
+          <div class="feature"><strong>Build Your Company Profile</strong><span>Add company details, industry, and role requirements for better student reach.</span></div>
+          <div class="feature"><strong>Start Posting Opportunities</strong><span>Create listings for internships, training roles, and skill-based openings.</span></div>
+          <div class="feature"><strong>Grow With Local Talent</strong><span>Access regional student candidates and streamline your internship hiring flow.</span></div>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="signup-card">
+          <div class="panel-head">
+            <div class="pill">Provider Signup</div>
+            <div class="pill">Create Account</div>
+          </div>
+
+          <h3>Register Now</h3>
+          <p class="sub">Fill in your company details to create a provider account on NackIntern.</p>
+
+          <div id="errorMsg" class="msg">Passwords do not match.</div>
+
+          <form class="form-grid" id="providerSignupForm">
+            <div class="row-2">
+              <div class="field">
+                <label>Company Name</label>
+                <input type="text" id="companyName" value="NackIntern Demo Pvt Ltd" required>
+              </div>
+
+              <div class="field">
+                <label>Industry</label>
+                <select id="industry">
+                  <option selected>Technology</option>
+                  <option>Design</option>
+                  <option>Marketing</option>
+                  <option>Finance</option>
+                  <option>Education</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label>Official Email</label>
+                <input type="email" id="email" value="provider@nackintern.demo" required>
+              </div>
+
+              <div class="field">
+                <label>Phone Number</label>
+                <input type="tel" id="phone" value="9876543210" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Company Address</label>
+              <textarea id="address">Chennai, Tamil Nadu</textarea>
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label>Password</label>
+                <input type="password" id="password" value="Demo@123" required>
+              </div>
+
+              <div class="field">
+                <label>Confirm Password</label>
+                <input type="password" id="confirmPassword" value="Demo@123" required>
+              </div>
+            </div>
+
+            <label class="agree">
+              <input type="checkbox" checked required>
+              <span>I agree to the platform terms and confirm that the organization information is valid.</span>
+            </label>
+
+            <button type="submit" class="btn-main">Create Provider Account</button>
+
+            <div class="login-link">
+              Already have an account? <a href="provider.html">Login here</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    document.getElementById("providerSignupForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const errorMsg = document.getElementById("errorMsg");
+      errorMsg.style.display = "none";
+
+      const company = document.getElementById("companyName").value.trim();
+      const industry = document.getElementById("industry").value;
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const address = document.getElementById("address").value.trim();
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+
+      if (password !== confirmPassword) {
+        errorMsg.style.display = "block";
+        return;
+      }
+
+      const account = { company, industry, email, phone, address, password };
+      localStorage.setItem("providerAccount", JSON.stringify(account));
+      localStorage.setItem("providerSignupDone", "true");
+      window.location.href = "provider.html";
+    });
+  </script>
+</body>
+</html>

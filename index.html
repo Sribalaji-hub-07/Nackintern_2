@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NackIntern | Drive Your Career Forward</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --text: #ffffff;
+      --muted: #b8b8b8;
+      --orange: #ff6a00;
+      --line: rgba(255,255,255,0.12);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255,106,0,0.20), transparent 26%),
+        radial-gradient(circle at 82% 12%, rgba(255,255,255,0.08), transparent 18%),
+        radial-gradient(circle at 70% 82%, rgba(255,106,0,0.16), transparent 24%),
+        linear-gradient(135deg, #020202 0%, #111111 40%, #050505 100%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: radial-gradient(circle at center, black 50%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(12px);
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.7;
+      animation: orbFloat 9s ease-in-out infinite;
+    }
+
+    .orb-1 {
+      width: 240px;
+      height: 240px;
+      left: -60px;
+      top: 90px;
+      background: radial-gradient(circle, rgba(255,106,0,0.22), transparent 70%);
+    }
+
+    .orb-2 {
+      width: 300px;
+      height: 300px;
+      right: -80px;
+      top: 40px;
+      background: radial-gradient(circle, rgba(255,255,255,0.10), transparent 70%);
+      animation-delay: 1.5s;
+    }
+
+    .orb-3 {
+      width: 260px;
+      height: 260px;
+      right: 12%;
+      bottom: -80px;
+      background: radial-gradient(circle, rgba(255,106,0,0.16), transparent 70%);
+      animation-delay: 3s;
+    }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translateY(0) translateX(0) scale(1); }
+      50% { transform: translateY(-18px) translateX(10px) scale(1.05); }
+    }
+
+    .speed-line {
+      position: fixed;
+      width: 220px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+      filter: blur(0.5px);
+      opacity: 0.18;
+      animation: rush 6s linear infinite;
+      z-index: 0;
+    }
+
+    .speed-line:nth-child(4) { top: 14%; left: -20%; animation-delay: 0s; }
+    .speed-line:nth-child(5) { top: 28%; left: -25%; animation-delay: 1.2s; }
+    .speed-line:nth-child(6) { top: 56%; left: -20%; animation-delay: 2.4s; }
+    .speed-line:nth-child(7) { top: 75%; left: -25%; animation-delay: 3.6s; }
+
+    @keyframes rush {
+      0% { transform: translateX(0) skewX(-20deg); opacity: 0; }
+      10% { opacity: 0.24; }
+      80% { opacity: 0.16; }
+      100% { transform: translateX(165vw) skewX(-20deg); opacity: 0; }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: min(1200px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand h1 { font-size: 1.15rem; letter-spacing: 0.4px; }
+    .brand p { color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      padding: 10px 16px;
+      border-radius: 999px;
+      transition: 0.25s ease;
+      border: 1px solid transparent;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255,255,255,0.06);
+      border-color: var(--line);
+      transform: translateY(-2px);
+    }
+
+    .nav-links .cta {
+      background: linear-gradient(135deg, var(--orange), #ff3d00);
+      font-weight: 700;
+      box-shadow: 0 14px 34px rgba(255,106,0,0.30);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      align-items: center;
+      gap: 34px;
+      min-height: calc(100vh - 90px);
+      padding: 16px 0 42px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      color: #eaeaea;
+      font-size: 0.9rem;
+      backdrop-filter: blur(8px);
+      margin-bottom: 20px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fff, var(--orange));
+      box-shadow: 0 0 14px rgba(255,255,255,0.8);
+    }
+
+    .left h2 {
+      font-size: clamp(2.7rem, 6vw, 5.3rem);
+      line-height: 0.95;
+      font-weight: 900;
+      letter-spacing: -2px;
+      max-width: 720px;
+    }
+
+    .left h2 .stroke {
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,255,255,0.45);
+    }
+
+    .left h2 .accent {
+      background: linear-gradient(135deg, #fff 18%, var(--orange) 90%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .left .desc {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 1.03rem;
+      line-height: 1.8;
+      max-width: 620px;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      text-decoration: none;
+      color: white;
+      padding: 16px 24px;
+      border-radius: 18px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn:hover { transform: translateY(-4px) scale(1.02); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--orange), #ff3000);
+      box-shadow: 0 16px 40px rgba(255,106,0,0.35);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      backdrop-filter: blur(12px);
+    }
+
+    .stats {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .stat {
+      min-width: 150px;
+      padding: 18px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.22);
+    }
+
+    .stat h3 { font-size: 1.5rem; margin-bottom: 6px; }
+    .stat p { color: var(--muted); font-size: 0.9rem; }
+
+    .right {
+      position: relative;
+      min-height: 620px;
+    }
+
+    .card-main {
+      position: absolute;
+      inset: 45px 0 45px 50px;
+      border-radius: 34px;
+      background:
+        linear-gradient(160deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03)),
+        radial-gradient(circle at top right, rgba(255,106,0,0.28), transparent 35%),
+        #0b0b0b;
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+    }
+
+    .track-lines {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(115deg, transparent 0 18%, rgba(255,255,255,0.04) 18% 19%, transparent 19% 37%, rgba(255,255,255,0.04) 37% 38%, transparent 38% 58%, rgba(255,255,255,0.04) 58% 59%, transparent 59%);
+      opacity: 0.8;
+    }
+
+    .card-content {
+      position: relative;
+      z-index: 2;
+      padding: 34px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .top-mini {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.12);
+      font-size: 0.85rem;
+    }
+
+    .hero-panel {
+      margin-top: 28px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 28px;
+      padding: 24px;
+    }
+
+    .hero-panel h3 { font-size: 1.5rem; margin-bottom: 12px; }
+    .hero-panel p { color: var(--muted); line-height: 1.7; font-size: 0.98rem; }
+
+    .lane-select {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .lane {
+      padding: 18px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: 0.25s ease;
+    }
+
+    .lane:hover {
+      transform: translateY(-6px) scale(1.02);
+      border-color: rgba(255,106,0,0.5);
+      background: rgba(255,106,0,0.08);
+      box-shadow: 0 12px 26px rgba(255,106,0,0.12);
+    }
+
+    .lane span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.87rem;
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .section-bottom { padding: 10px 0 42px; }
+
+    .strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .strip-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 18px;
+      min-height: 120px;
+      transition: 0.25s ease;
+    }
+
+    .strip-card:hover {
+      transform: translateY(-5px) scale(1.01);
+      border-color: rgba(255,106,0,0.45);
+      box-shadow: 0 12px 26px rgba(255,106,0,0.10);
+    }
+
+    .strip-card h4 { margin-bottom: 8px; font-size: 1rem; }
+    .strip-card p { color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
+
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; gap: 24px; padding-top: 10px; }
+      .right { min-height: 540px; }
+      .strip { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      nav { flex-direction: column; align-items: flex-start; gap: 14px; }
+      .nav-links { flex-wrap: wrap; }
+      .left h2 { font-size: 2.4rem; letter-spacing: -1px; }
+      .lane-select, .strip { grid-template-columns: 1fr; }
+      .card-main { inset: 35px 0 35px 0; }
+      .right { min-height: auto; display: flex; flex-direction: column; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+  <div class="speed-line"></div>
+  <div class="speed-line"></div>
+  <div class="speed-line"></div>
+  <div class="speed-line"></div>
+
+  <div class="wrap">
+    <nav>
+      <div class="brand">
+        <div class="brand-badge">
+          <img src="logo.png" alt="NackIntern Logo" class="brand-logo">
+        </div>
+        <div>
+          <h1>NackIntern</h1>
+          <p>Regional Internship Match Platform</p>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <a href="#roles">Roles</a>
+        <a href="#about">About</a>
+        <a href="#join" class="cta">Get Started</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="left">
+        <div class="eyebrow">
+          <span class="dot"></span>
+          Career Speed. Local Opportunities. Real Connection.
+        </div>
+
+        <h2>
+          Launch Your <span class="accent">Internship Journey</span><br>
+          in the <span class="stroke">Fast Lane</span>
+        </h2>
+
+        <p class="desc">
+          NackIntern connects internship providers and student seekers across Tamil Nadu in one powerful platform.
+          A bold, fast, modern space where opportunities move quicker and talent gets discovered smarter.
+        </p>
+
+        <div class="action-row" id="join">
+          <a class="btn btn-primary" href="provider.html">I’m an Internship Provider</a>
+          <a class="btn btn-secondary" href="student.html">I’m Looking for an Internship</a>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <h3>2</h3>
+            <p>User roles inside one platform</p>
+          </div>
+          <div class="stat">
+            <h3>Fast</h3>
+            <p>Quick internship discovery flow</p>
+          </div>
+          <div class="stat">
+            <h3>Local</h3>
+            <p>Built for regional access and growth</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="card-main">
+          <div class="track-lines"></div>
+          <div class="card-content">
+            <div>
+              <div class="top-mini">
+                <div class="pill">NackIntern Dashboard</div>
+                <div class="pill">Premium UI</div>
+              </div>
+
+              <div class="hero-panel" id="roles">
+                <h3>Choose Your Lane</h3>
+                <p>
+                  Separate journeys for internship providers and seekers — designed with clean motion, strong visuals,
+                  and a premium modern interface.
+                </p>
+
+                <div class="lane-select">
+                  <div class="lane">
+                    <strong>Provider Portal</strong>
+                    <span>Companies, startups, and training centers can publish internship openings and manage talent.</span>
+                  </div>
+
+                  <div class="lane">
+                    <strong>Student Portal</strong>
+                    <span>Students can explore internships, build profiles, and apply to matching opportunities easily.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-panel" id="about">
+              <h3>Built for Demo, Designed to Scale</h3>
+              <p>
+                Start with a strong landing page demo today, then expand into login, signup, dashboards, and application flow.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-bottom">
+      <div class="strip">
+        <div class="strip-card">
+          <h4>Dual Access</h4>
+          <p>Two separate role-based paths inside one platform experience.</p>
+        </div>
+        <div class="strip-card">
+          <h4>Regional Focus</h4>
+          <p>Made to connect local students and providers across Tamil Nadu effectively.</p>
+        </div>
+        <div class="strip-card">
+          <h4>Modern UI</h4>
+          <p>Premium glassmorphism, motion design, floating layers, and bold visual impact.</p>
+        </div>
+        <div class="strip-card">
+          <h4>Expandable</h4>
+          <p>Easy to convert into a full provider dashboard and student application system.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

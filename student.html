@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NackIntern | Student Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255,106,0,0.20), transparent 26%),
+        radial-gradient(circle at 82% 12%, rgba(255,255,255,0.08), transparent 18%),
+        radial-gradient(circle at 70% 82%, rgba(255,106,0,0.16), transparent 24%),
+        linear-gradient(135deg, #020202 0%, #111111 40%, #050505 100%);
+      color: #fff;
+      padding: 20px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 430px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03)), #0b0b0b;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      padding: 28px;
+    }
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+    p {
+      color: #b8b8b8;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+    .form-grid {
+      display: grid;
+      gap: 12px;
+    }
+    input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.05);
+      color: #fff;
+      outline: none;
+    }
+    button {
+      background: linear-gradient(135deg, #ff6a00, #ff3000);
+      color: #fff;
+      border: none;
+      padding: 14px 18px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .demo-box {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #b8b8b8;
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+    a {
+      color: #fff;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    <h1>Student Login</h1>
+    <p>Login with student credentials to open the correct dashboard.</p>
+
+    <div class="form-grid">
+      <input type="email" id="studentEmail" placeholder="Student Email" />
+      <input type="password" id="studentPassword" placeholder="Password" />
+      <button id="studentLoginBtn" type="button">Login</button>
+    </div>
+
+    <div class="demo-box">
+      Demo credentials:<br>
+      Praveen — praveen@gmail.com / 1234<br>
+      Ravi — ravi@gmail.com / 1234
+    </div>
+  </div>
+
+  <script>
+    const defaultStudents = [
+      {
+        name: "Praveen",
+        email: "praveen@gmail.com",
+        password: "1234",
+        department: "CSE"
+      },
+      {
+        name: "Ravi",
+        email: "ravi@gmail.com",
+        password: "1234",
+        department: "IT"
+      }
+    ];
+
+    if (!localStorage.getItem("studentAccounts")) {
+      localStorage.setItem("studentAccounts", JSON.stringify(defaultStudents));
+    }
+
+    function loginStudent() {
+      const emailInput = document.getElementById("studentEmail").value.trim().toLowerCase();
+      const passwordInput = document.getElementById("studentPassword").value.trim();
+
+      const students = JSON.parse(localStorage.getItem("studentAccounts") || "[]");
+
+      const matchedStudent = students.find(student =>
+        student.email.toLowerCase() === emailInput &&
+        student.password === passwordInput
+      );
+
+      if (matchedStudent) {
+        window.location.href = `student-dashboard.html?email=${encodeURIComponent(matchedStudent.email)}`;
+      } else {
+        alert("Invalid student login details");
+      }
+    }
+
+    document.getElementById("studentLoginBtn").addEventListener("click", loginStudent);
+  </script>
+</body>
+</html>
